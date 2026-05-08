@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتب المحامي ..... ...... — للمحاماة والاستشارات القانونية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'ar': ['Noto Kufi Arabic', 'Inter', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Noto Kufi Arabic', 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+
+        .hero-glow {
+            background: radial-gradient(circle at 30% 20%, rgba(249,115,22,0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 60%, rgba(168,85,247,0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 50% 80%, rgba(59,130,246,0.06) 0%, transparent 50%);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #fff 0%, #fdba74 50%, #fff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass {
+            background: rgba(24, 24, 27, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .glass-hover:hover {
+            border-color: rgba(249,115,22,0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+
+        .card-glow { position: relative; overflow: hidden; }
+        .card-glow::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(249,115,22,0.5), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .card-glow:hover::before { opacity: 1; }
+
+        .btn-primary {
+            background: #f97316;
+            box-shadow: 0 0 20px -5px rgba(249,115,22,0.5);
+            transition: all 0.15s;
+        }
+        .btn-primary:hover {
+            background: #fb923c;
+            box-shadow: 0 0 30px -5px rgba(249,115,22,0.7);
+            transform: scale(1.05);
+        }
+
+        .btn-outline {
+            border: 1px solid rgba(249,115,22,0.4);
+            transition: all 0.2s;
+        }
+        .btn-outline:hover {
+            background: rgba(249,115,22,0.1);
+            border-color: #f97316;
+            transform: scale(1.03);
+        }
+
+        .stat-card {
+            background: rgba(24,24,27,0.4);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .time-slot { transition: all 0.2s; cursor: pointer; }
+        .time-slot:hover {
+            background: rgba(249,115,22,0.2);
+            border-color: rgba(249,115,22,0.5);
+        }
+        .time-slot.active {
+            background: rgba(249,115,22,0.3);
+            border-color: #f97316;
+            color: #fdba74;
+        }
+
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: #f97316;
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        .toast {
+            animation: slideUp 0.4s ease-out, fadeOut 0.4s ease-in 2.6s forwards;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes fadeOut {
+            to { opacity: 0; transform: translateY(-20px); }
+        }
+
+        .float-anim { animation: float 6s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
+        .marquee-track { animation: marquee 35s linear infinite; }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: rgba(249,115,22,0.5);
+            box-shadow: 0 0 0 3px rgba(249,115,22,0.1);
+        }
+
+        .scale-icon { transition: transform 0.3s; }
+        .group:hover .scale-icon { transform: scale(1.15); }
+
+        .divider-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(249,115,22,0.3), transparent);
+        }
+    </style>
+</head>
+<body class="bg-[#09090b] text-white overflow-x-hidden">
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-3"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-500/20 group-hover:shadow-orange-500/40 transition-shadow">
+                    <span class="iconify text-white text-lg" data-icon="lucide:scale"></span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-sm font-semibold tracking-tight leading-tight">مكتب ......</span>
+                    <span class="text-[9px] text-zinc-500 leading-tight">للمحاماة والاستشارات القانونية</span>
+                </div>
+            </a>
+            <div class="hidden lg:flex items-center gap-8">
+                <a href="#services" class="nav-link text-sm text-zinc-400 hover:text-white transition-colors">خدماتنا</a>
+                <a href="#about" class="nav-link text-sm text-zinc-400 hover:text-white transition-colors">عن المكتب</a>
+                <a href="#testimonials" class="nav-link text-sm text-zinc-400 hover:text-white transition-colors">آراء العملاء</a>
+                <a href="#faq" class="nav-link text-sm text-zinc-400 hover:text-white transition-colors">أسئلة شائعة</a>
+                <a href="#consultation" class="nav-link text-sm text-zinc-400 hover:text-white transition-colors">استشارة مجانية</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <!-- رابط الاتصال المباشر كما طلبت -->
+                <a href="tel:+201110160000" class="hidden sm:flex btn-primary text-sm font-semibold text-white px-5 py-2.5 rounded-full items-center gap-2 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:ring-offset-2 focus:ring-offset-zinc-900">
+                    <span class="iconify text-base" data-icon="lucide:phone"></span>
+                    اتصل الآن
+                </a>
+                <button id="mobileToggle" class="lg:hidden w-10 h-10 rounded-xl glass flex items-center justify-center hover:border-orange-500/30 transition-colors">
+                    <span class="iconify text-xl text-zinc-300" data-icon="lucide:menu" id="menuIcon"></span>
+                </button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="lg:hidden hidden glass border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-3">
+                <a href="#services" class="mobile-link text-sm text-zinc-400 hover:text-white py-2 transition-colors">خدماتنا</a>
+                <a href="#about" class="mobile-link text-sm text-zinc-400 hover:text-white py-2 transition-colors">عن المكتب</a>
+                <a href="#testimonials" class="mobile-link text-sm text-zinc-400 hover:text-white py-2 transition-colors">آراء العملاء</a>
+                <a href="#faq" class="mobile-link text-sm text-zinc-400 hover:text-white py-2 transition-colors">أسئلة شائعة</a>
+                <a href="tel:+201110160000" class="mobile-link btn-primary text-sm font-semibold text-white px-5 py-3 rounded-full text-center mt-2 inline-flex items-center justify-center gap-2">
+                    <span class="iconify text-base" data-icon="lucide:phone"></span>
+                    اتصل الآن
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center hero-glow">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-1/4 right-1/4 w-96 h-96 bg-orange-500/5 rounded-full blur-3xl float-anim"></div>
+            <div class="absolute bottom-1/4 left-1/4 w-80 h-80 bg-purple-500/5 rounded-full blur-3xl float-anim" style="animation-delay: -3s;"></div>
+            <div class="absolute inset-0 opacity-[0.02]" style="background-image: linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px); background-size: 60px 60px;"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 pt-32 pb-20 relative z-10 w-full">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="space-y-8">
+                    <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="text-xs font-medium text-zinc-300">متاح الآن — استشارة أولى مجانية</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.1] tracking-tight">
+                        <span class="text-gradient">حقك مكفول</span><br>
+                        <span class="text-white">ونحن ندافع عنه</span>
+                    </h1>
+                    <p class="text-lg text-zinc-400 leading-relaxed max-w-lg">
+                        مكتب محاماة متخصص يقدم حلولاً قانونية شاملة بأعلى كفاءة واحترافية. خبرة تمتد لأكثر من 20 عاماً في جميع المجالات القانونية.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#consultation" class="btn-primary text-sm font-semibold text-white px-8 py-4 rounded-full inline-flex items-center gap-2">
+                            <span class="iconify text-lg" data-icon="lucide:message-square"></span>
+                            احجز عبر واتساب
+                        </a>
+                        <a href="#services" class="btn-outline text-sm font-semibold text-orange-400 px-8 py-4 rounded-full inline-flex items-center gap-2">
+                            <span class="iconify text-lg" data-icon="lucide:briefcase"></span>
+                            خدماتنا
+                        </a>
+                    </div>
+                    <div class="flex flex-wrap gap-6 pt-4">
+                        <div class="stat-card rounded-2xl px-6 py-4">
+                            <div class="text-2xl font-semibold text-white">+20<span class="text-orange-400">عام</span></div>
+                            <div class="text-xs text-zinc-500 mt-1">خبرة قانونية</div>
+                        </div>
+                        <div class="stat-card rounded-2xl px-6 py-4">
+                            <div class="text-2xl font-semibold text-white">+5K<span class="text-orange-400">قضية</span></div>
+                            <div class="text-xs text-zinc-500 mt-1">قضايا ناجحة</div>
+                        </div>
+                        <div class="stat-card rounded-2xl px-6 py-4">
+                            <div class="text-2xl font-semibold text-white">97<span class="text-orange-400">%</span></div>
+                            <div class="text-xs text-zinc-500 mt-1">نسبة النجاح</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative hidden lg:block">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-br from-orange-500/10 to-purple-500/10 rounded-3xl blur-2xl"></div>
+                        <img src="https://picsum.photos/seed/lawyer-office-dark/600/700.jpg" alt="المحامي" class="relative rounded-3xl w-full h-[550px] object-cover border border-white/10 shadow-2xl">
+                        <div class="absolute -bottom-6 -right-6 glass rounded-2xl p-4 float-anim" style="animation-delay: -1s;">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center">
+                                    <span class="iconify text-emerald-400 text-2xl" data-icon="lucide:shield-check"></span>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold">مرخص من وزارة العدل</div>
+                                    <div class="text-xs text-zinc-500">رقم الترخيص: 1234/هـ</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -left-4 glass rounded-2xl p-4 float-anim" style="animation-delay: -4s;">
+                            <div class="flex items-center gap-2">
+                                <div class="flex -space-x-2 space-x-reverse">
+                                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 border-2 border-zinc-900"></div>
+                                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 border-2 border-zinc-900"></div>
+                                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 border-2 border-zinc-900"></div>
+                                </div>
+                                <div class="text-xs text-zinc-400">+800 عميل <span class="text-orange-400">⭐ 4.9</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+            <span class="text-[10px] text-zinc-500 uppercase tracking-widest">اكتشف المزيد</span>
+            <div class="w-5 h-8 rounded-full border border-zinc-700 flex justify-center pt-1.5">
+                <div class="w-1 h-2 rounded-full bg-zinc-500 animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted By Marquee -->
+    <section class="border-y border-white/5 py-8 overflow-hidden">
+        <div class="flex whitespace-nowrap marquee-track">
+            <div class="flex items-center gap-16 px-8">
+                <span class="text-zinc-600 text-sm font-medium flex items-center gap-2"><span class="iconify text-lg" data-icon="lucide:landmark"></span> وزارة العدل</span>
+                <span class="text-zinc-600 text-sm font-medium flex items-center gap-2"><span class="iconify text-lg" data-icon="lucide:building-2"></span> المحكمة التجارية</span>
+                <span class="text-zinc-600 text-sm font-medium flex items-center gap-2"><span class="iconify text-lg" data-icon="lucide:graduation-cap"></span> جامعة  ........</span>
+                <span class="text-zinc-600 text-sm font-medium flex items-center gap-2"><span class="iconify text-lg" data-icon="lucide:globe"></span> هيئة ..... ....</span>
+                <span class="text-zinc-600 text-sm font-medium flex items-center gap-2"><span class="iconify text-lg" data-icon="lucide:shield"></span> الهيئة ..... للمحامين</span>
+                <span class="text-zinc-600 text-sm font-medium flex items-center gap-2"><span class="iconify text-lg" data-icon="lucide:scale"></span> مجلس القضاء الأعلى</span>
+                <span class="text-zinc-600 text-sm font-medium flex items-center gap-2"><span class="iconify text-lg" data-icon="lucide:file-check"></span> ديوان المظالم</span>
+                <span class="text-zinc-600 text-sm font-medium flex items-center gap-2"><span class="iconify text-lg" data-icon="lucide:book-open"></span> معهد الإدارة العامة</span>
+            </div>
+            <div class="flex items-center gap-16 px-8">
+                <span class="text-zinc-600 text-sm font-medium flex items-center gap-2"><span class="iconify text-lg" data-icon="lucide:landmark"></span> وزارة العدل</span>
+                <span class="text-zinc-600 text-sm font-medium flex items-center gap-2"><span class="iconify text-lg" data-icon="lucide:building-2"></span> المحكمة التجارية</span>
+                <span class="text-zinc-600 text-sm font-medium flex items-center gap-2"><span class="iconify text-lg" data-icon="lucide:graduation-cap"></span> جامعة ..... ....</span>
+                <span class="text-zinc-600 text-sm font-medium flex items-center gap-2"><span class="iconify text-lg" data-icon="lucide:globe"></span> هيئة .... ....</span>
+                <span class="text-zinc-600 text-sm font-medium flex items-center gap-2"><span class="iconify text-lg" data-icon="lucide:shield"></span> الهيئة ...... للمحامين</span>
+                <span class="text-zinc-600 text-sm font-medium flex items-center gap-2"><span class="iconify text-lg" data-icon="lucide:scale"></span> مجلس القضاء الأعلى</span>
+                <span class="text-zinc-600 text-sm font-medium flex items-center gap-2"><span class="iconify text-lg" data-icon="lucide:file-check"></span> ديوان المظالم</span>
+                <span class="text-zinc-600 text-sm font-medium flex items-center gap-2"><span class="iconify text-lg" data-icon="lucide:book-open"></span> معهد الإدارة العامة</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 fade-in">
+                <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-6">
+                    <span class="iconify text-orange-400 text-sm" data-icon="lucide:briefcase"></span>
+                    <span class="text-xs font-medium text-orange-400 uppercase tracking-wider">خدماتنا القانونية</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-4">تخصصات <span class="text-orange-400">قانونية</span> شاملة</h2>
+                <p class="text-zinc-400 text-sm leading-relaxed">نغطي جميع المجالات القانونية بفريق من المحامين والاستشاريين المتخصصين</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass glass-hover card-glow rounded-2xl p-8 transition-all duration-500 fade-in group">
+                    <div class="w-14 h-14 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-6 group-hover:bg-orange-500/20 transition-colors">
+                        <span class="iconify text-orange-400 text-2xl scale-icon" data-icon="lucide:gavel"></span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">القضايا الجنائية</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed mb-4">دفاع قوي عن المتهمين في جميع أنواع القضايا الجنائية مع ضمان جميع الحقوق القانونية</p>
+                    <a href="#consultation" class="text-sm text-orange-400 hover:text-orange-300 inline-flex items-center gap-1 transition-colors">
+                        اطلب استشارة
+                        <span class="iconify text-base" data-icon="lucide:arrow-left"></span>
+                    </a>
+                </div>
+                <div class="glass glass-hover card-glow rounded-2xl p-8 transition-all duration-500 fade-in group" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-500/10 flex items-center justify-center mb-6 group-hover:bg-purple-500/20 transition-colors">
+                        <span class="iconify text-purple-400 text-2xl scale-icon" data-icon="lucide:building"></span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">القضايا التجارية</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed mb-4">تمثيل الشركات والمؤسسات في النزاعات التجارية وتسجيل العلامات التجارية والملكية الفكرية</p>
+                    <a href="#consultation" class="text-sm text-purple-400 hover:text-purple-300 inline-flex items-center gap-1 transition-colors">
+                        اطلب استشارة
+                        <span class="iconify text-base" data-icon="lucide:arrow-left"></span>
+                    </a>
+                </div>
+                <div class="glass glass-hover card-glow rounded-2xl p-8 transition-all duration-500 fade-in group" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-500/10 flex items-center justify-center mb-6 group-hover:bg-blue-500/20 transition-colors">
+                        <span class="iconify text-blue-400 text-2xl scale-icon" data-icon="lucide:users"></span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">القضايا الأسرية</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed mb-4">معالجة قضايا الطلاق والحضانة والنفقة والميراث بسرية تامة وحساسية عالية</p>
+                    <a href="#consultation" class="text-sm text-blue-400 hover:text-blue-300 inline-flex items-center gap-1 transition-colors">
+                        اطلب استشارة
+                        <span class="iconify text-base" data-icon="lucide:arrow-left"></span>
+                    </a>
+                </div>
+                <div class="glass glass-hover card-glow rounded-2xl p-8 transition-all duration-500 fade-in group">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-6 group-hover:bg-emerald-500/20 transition-colors">
+                        <span class="iconify text-emerald-400 text-2xl scale-icon" data-icon="lucide:home"></span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">القضايا العقارية</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed mb-4">حل النزاعات العقارية ومراجعة العقود وتسجيل الملكيات والعقود الشرعية</p>
+                    <a href="#consultation" class="text-sm text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1 transition-colors">
+                        اطلب استشارة
+                        <span class="iconify text-base" data-icon="lucide:arrow-left"></span>
+                    </a>
+                </div>
+                <div class="glass glass-hover card-glow rounded-2xl p-8 transition-all duration-500 fade-in group" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 rounded-2xl bg-rose-500/10 flex items-center justify-center mb-6 group-hover:bg-rose-500/20 transition-colors">
+                        <span class="iconify text-rose-400 text-2xl scale-icon" data-icon="lucide:file-text"></span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">صياغة العقود</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed mb-4">إعداد ومراجعة جميع أنواع العقود التجارية والمدنية بأسلوب قانوني محكم يحمي حقوقك</p>
+                    <a href="#consultation" class="text-sm text-rose-400 hover:text-rose-300 inline-flex items-center gap-1 transition-colors">
+                        اطلب استشارة
+                        <span class="iconify text-base" data-icon="lucide:arrow-left"></span>
+                    </a>
+                </div>
+                <div class="glass glass-hover card-glow rounded-2xl p-8 transition-all duration-500 fade-in group" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500/10 flex items-center justify-center mb-6 group-hover:bg-amber-500/20 transition-colors">
+                        <span class="iconify text-amber-400 text-2xl scale-icon" data-icon="lucide:landmark"></span>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">ديوان المظالم</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed mb-4">التمثيل أمام ديوان المظالم في القضايا الإدارية والتأديبية والقرارات الحكومية</p>
+                    <a href="#consultation" class="text-sm text-amber-400 hover:text-amber-300 inline-flex items-center gap-1 transition-colors">
+                        اطلب استشارة
+                        <span class="iconify text-base" data-icon="lucide:arrow-left"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-orange-500/[0.02] to-transparent pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative fade-in">
+                    <div class="absolute -inset-4 bg-gradient-to-br from-orange-500/10 to-transparent rounded-3xl blur-2xl"></div>
+                    <img src="https://picsum.photos/seed/law-office-interior/600/500.jpg" alt="داخل المكتب" class="relative rounded-3xl w-full h-[450px] object-cover border border-white/10">
+                    <div class="absolute bottom-6 right-6 left-6 glass rounded-2xl p-5">
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div>
+                                <div class="text-2xl font-semibold text-orange-400">+20</div>
+                                <div class="text-[10px] text-zinc-500 mt-1">سنة خبرة</div>
+                            </div>
+                            <div class="border-x border-white/10">
+                                <div class="text-2xl font-semibold text-orange-400">+15</div>
+                                <div class="text-[10px] text-zinc-500 mt-1">محامي متخصص</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-semibold text-orange-400">+5K</div>
+                                <div class="text-[10px] text-zinc-500 mt-1">قضية ناجحة</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-8 fade-in">
+                    <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2">
+                        <span class="iconify text-orange-400 text-sm" data-icon="lucide:info"></span>
+                        <span class="text-xs font-medium text-orange-400 uppercase tracking-wider">عن المكتب</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">
+                        سمعة قانونية <span class="text-orange-400">بنيت على النزاهة</span>
+                    </h2>
+                    <p class="text-zinc-400 text-sm leading-relaxed">
+                        تأسس مكتب المحامي سلطان القحطاني عام 2004 ليصبح اليوم أحد أبرز مكاتب المحاماة في المملكة. نؤمن بأن كل إنسان يستحق محامياً يفهم قضيته ويدافع عن حقه بكل قوة.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="iconify text-orange-400 text-lg" data-icon="lucide:award"></span>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold mb-1">خبرة عميقة</h4>
+                                <p class="text-xs text-zinc-500 leading-relaxed">أكثر من 20 عاماً من التميز في مختلف المحاكم والجهات القضائية</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="iconify text-emerald-400 text-lg" data-icon="lucide:lock"></span>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold mb-1">سرية تامة</h4>
+                                <p class="text-xs text-zinc-500 leading-relaxed">نلتزم بأعلى معايير السرية لحماية معلومات عملائنا وملفات قضاياهم</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <span class="iconify text-blue-400 text-lg" data-icon="lucide:clock"></span>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold mb-1">متابعة مستمرة</h4>
+                                <p class="text-xs text-zinc-500 leading-relaxed">نقدم تحديثات دورية عن سير القضية مع تقارير مفصلة لكل مرحلة</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#consultation" class="btn-primary text-sm font-semibold text-white px-8 py-4 rounded-full inline-flex items-center gap-2">
+                        <span class="iconify text-lg" data-icon="lucide:message-square"></span>
+                        احجز استشارة
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 fade-in">
+                <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-6">
+                    <span class="iconify text-orange-400 text-sm" data-icon="lucide:star"></span>
+                    <span class="text-xs font-medium text-orange-400 uppercase tracking-wider">لماذا نحن</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-4">ما يميزنا عن <span class="text-orange-400">غيرنا</span></h2>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 fade-in">
+                <div class="glass rounded-2xl p-8 text-center group hover:border-orange-500/30 transition-all duration-500">
+                    <div class="w-16 h-16 rounded-2xl bg-orange-500/10 flex items-center justify-center mx-auto mb-5 group-hover:bg-orange-500/20 transition-colors">
+                        <span class="iconify text-orange-400 text-3xl scale-icon" data-icon="lucide:target"></span>
+                    </div>
+                    <h3 class="font-semibold text-sm mb-2">نتائج مضمونة</h3>
+                    <p class="text-xs text-zinc-500 leading-relaxed">نسبة نجاح 97% في القضايا التي توليناها خلال 20 عاماً</p>
+                </div>
+                <div class="glass rounded-2xl p-8 text-center group hover:border-orange-500/30 transition-all duration-500">
+                    <div class="w-16 h-16 rounded-2xl bg-purple-500/10 flex items-center justify-center mx-auto mb-5 group-hover:bg-purple-500/20 transition-colors">
+                        <span class="iconify text-purple-400 text-3xl scale-icon" data-icon="lucide:headphones"></span>
+                    </div>
+                    <h3 class="font-semibold text-sm mb-2">دعم على مدار الساعة</h3>
+                    <p class="text-xs text-zinc-500 leading-relaxed">فريق متاح 24/7 للطوارئ القانونية والاستشارات العاجلة</p>
+                </div>
+                <div class="glass rounded-2xl p-8 text-center group hover:border-orange-500/30 transition-all duration-500">
+                    <div class="w-16 h-16 rounded-2xl bg-blue-500/10 flex items-center justify-center mx-auto mb-5 group-hover:bg-blue-500/20 transition-colors">
+                        <span class="iconify text-blue-400 text-3xl scale-icon" data-icon="lucide:wallet"></span>
+                    </div>
+                    <h3 class="font-semibold text-sm mb-2">أسعار عادلة</h3>
+                    <p class="text-xs text-zinc-500 leading-relaxed">رسوم شفافة ومنافسة بدون رسوم خفية مع خطط دفع مرنة</p>
+                </div>
+                <div class="glass rounded-2xl p-8 text-center group hover:border-orange-500/30 transition-all duration-500">
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 flex items-center justify-center mx-auto mb-5 group-hover:bg-emerald-500/20 transition-colors">
+                        <span class="iconify text-emerald-400 text-3xl scale-icon" data-icon="lucide:map"></span>
+                    </div>
+                    <h3 class="font-semibold text-sm mb-2">تغطية واسعة</h3>
+                    <p class="text-xs text-zinc-500 leading-relaxed">نمثل عملاءنا في جميع محاكم المملكة وجميع المحاكم الابتدائية والاستئنافية</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="max-w-7xl mx-auto px-6"><div class="divider-line"></div></div>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-purple-500/[0.02] to-transparent pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16 fade-in">
+                <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-6">
+                    <span class="iconify text-orange-400 text-sm" data-icon="lucide:message-circle"></span>
+                    <span class="text-xs font-medium text-orange-400 uppercase tracking-wider">آراء العملاء</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-4">ماذا يقول <span class="text-orange-400">عملاؤنا</span></h2>
+                <p class="text-zinc-400 text-sm leading-relaxed">ثقة عملائنا هي أكبر دليل على كفاءتنا وجدارتنا</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass glass-hover rounded-2xl p-8 transition-all duration-500 fade-in">
+                    <div class="flex gap-1 mb-4">
+                        <span class="text-orange-400 text-sm">★★★★★</span>
+                    </div>
+                    <p class="text-sm text-zinc-300 leading-relaxed mb-6">"كنت محتار في قضية تجارية معقدة والحمد لله المحامي سلطان حصل لي على حكم لصالحي. تعامل محترف جداً ومتابعة مستمرة. أنصح أي واحد يواجه مشكلة قانونية يروح لهم."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-sm font-semibold">ع.م</div>
+                        <div>
+                            <div class="text-sm font-semibold">عبدالرحمن المطيري</div>
+                            <div class="text-[10px] text-zinc-500">رياض — قضية تجارية</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass glass-hover rounded-2xl p-8 transition-all duration-500 fade-in" style="transition-delay: 0.1s;">
+                    <div class="flex gap-1 mb-4">
+                        <span class="text-orange-400 text-sm">★★★★★</span>
+                    </div>
+                    <p class="text-sm text-zinc-300 leading-relaxed mb-6">"ما شاء الله تبارك الله، أفضل مكتب محاماة تعاملت معه. قضية حضانة استلموها وحققوا النتيجة اللي أريدها بسرعة. يعطيهم العافية وبالتوفيق دائماً."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-sm font-semibold">ن.ح</div>
+                        <div>
+                            <div class="text-sm font-semibold">نوف الحربي</div>
+                            <div class="text-[10px] text-zinc-500">جدة — قضية أحوال شخصية</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass glass-hover rounded-2xl p-8 transition-all duration-500 fade-in" style="transition-delay: 0.2s;">
+                    <div class="flex gap-1 mb-4">
+                        <span class="text-orange-400 text-sm">★★★★★</span>
+                    </div>
+                    <p class="text-sm text-zinc-300 leading-relaxed mb-6">"شركتنا كانت تواجه نزاع عقاري كبير والمكتب حل القضية بالتفاوض بدون ما توصل لمحكمة. وفر علينا وقت وجهد وفلوس كثير. احترافية عالية."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-sm font-semibold">ف.ع</div>
+                        <div>
+                            <div class="text-sm font-semibold">فيصل العنزي</div>
+                            <div class="text-[10px] text-zinc-500">الدمام — نزاع عقاري</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consultation Booking Section -->
+    <section id="consultation" class="py-24 relative">
+        <div class="absolute inset-0 hero-glow pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-5 gap-12">
+                <div class="lg:col-span-3 fade-in">
+                    <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-6">
+                        <span class="iconify text-orange-400 text-sm" data-icon="lucide:message-square"></span>
+                        <span class="text-xs font-medium text-orange-400 uppercase tracking-wider">استشارة مجانية</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-4">احجز <span class="text-orange-400">استشارتك</span> المجانية</h2>
+                    <p class="text-zinc-400 text-sm leading-relaxed mb-10">أرسل بياناتك وسيتم تحويلك مباشرة إلى واتساب لإرسال الطلب</p>
+                    
+                    <form id="consultForm" class="space-y-6">
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="text-xs text-zinc-500 mb-2 block">الاسم الكامل *</label>
+                                <input type="text" id="clientName" required placeholder="أدخل اسمك الثلاثي" class="w-full bg-zinc-900/50 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-zinc-600 transition-all">
+                            </div>
+                            <div>
+                                <label class="text-xs text-zinc-500 mb-2 block">رقم الجوال *</label>
+                                <input type="tel" id="clientPhone" required placeholder="01xxxxxxxxx" class="w-full bg-zinc-900/50 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-zinc-600 transition-all">
+                            </div>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="text-xs text-zinc-500 mb-2 block">البريد الإلكتروني</label>
+                                <input type="email" id="clientEmail" placeholder="example@email.com" class="w-full bg-zinc-900/50 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-zinc-600 transition-all" dir="ltr">
+                            </div>
+                            <div>
+                                <label class="text-xs text-zinc-500 mb-2 block">نوع القضية *</label>
+                                <select id="caseType" required class="w-full bg-zinc-900/50 border border-white/10 rounded-xl px-4 py-3 text-sm text-white transition-all appearance-none cursor-pointer">
+                                    <option value="" class="bg-zinc-900">اختر نوع القضية</option>
+                                    <option value="قضية جنائية" class="bg-zinc-900">قضية جنائية</option>
+                                    <option value="قضية تجارية" class="bg-zinc-900">قضية تجارية</option>
+                                    <option value="قضية أسرية / أحوال شخصية" class="bg-zinc-900">قضية أسرية / أحوال شخصية</option>
+                                    <option value="نزاع عقاري" class="bg-zinc-900">نزاع عقاري</option>
+                                    <option value="قضية عمالية" class="bg-zinc-900">قضية عمالية</option>
+                                    <option value="قضية إدارية / ديوان مظالم" class="bg-zinc-900">قضية إدارية / ديوان مظالم</option>
+                                    <option value="صياغة أو مراجعة عقد" class="bg-zinc-900">صياغة أو مراجعة عقد</option>
+                                    <option value="أخرى" class="bg-zinc-900">أخرى</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-xs text-zinc-500 mb-2 block">الموعد المفضل للاستشارة</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="timeSlots">
+                                <div class="time-slot border border-white/10 rounded-xl py-3 text-center text-sm text-zinc-400" data-time="الصباح">الصباح</div>
+                                <div class="time-slot border border-white/10 rounded-xl py-3 text-center text-sm text-zinc-400" data-time="الظهيرة">الظهيرة</div>
+                                <div class="time-slot border border-white/10 rounded-xl py-3 text-center text-sm text-zinc-400" data-time="المساء">المساء</div>
+                                <div class="time-slot border border-white/10 rounded-xl py-3 text-center text-sm text-zinc-400" data-time="عاجل">عاجل / الآن</div>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-xs text-zinc-500 mb-2 block">وصف مختصر للقضية *</label>
+                            <textarea id="caseDesc" rows="4" required placeholder="اكتب وصفاً مختصراً لمشكلتك القانونية... كلما كانت التفاصيل أوضح، كانت الاستشارة أدق" class="w-full bg-zinc-900/50 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-zinc-600 transition-all resize-none"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary w-full text-sm font-semibold text-white py-4 rounded-full inline-flex items-center justify-center gap-2">
+                            <span class="iconify text-lg" data-icon="logos:whatsapp-icon"></span>
+                            إرسال الطلب عبر واتساب
+                        </button>
+                        <p class="text-center text-[10px] text-zinc-500 mt-2">
+                            بالضغط على الإرسال، سيتم فتح واتساب مع رسالة جاهزة تحتوي على بياناتك.
+                        </p>
+                    </form>
+                </div>
+                <div class="lg:col-span-2 space-y-6 fade-in">
+                    <div class="glass rounded-2xl p-8">
+                        <h3 class="font-semibold text-lg mb-6 flex items-center gap-2">
+                            <span class="iconify text-orange-400" data-icon="lucide:map-pin"></span>
+                            معلومات المكتب
+                        </h3>
+                        <div class="space-y-5">
+                            <div class="flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-lg bg-zinc-800 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <span class="iconify text-zinc-400" data-icon="lucide:map-pin"></span>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-zinc-500 mb-1">العنوان</div>
+                                    <div class="text-sm text-zinc-300">  الطابق .....<br>شارع ..... .... , ....</div>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-lg bg-zinc-800 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <span class="iconify text-zinc-400" data-icon="lucide:phone"></span>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-zinc-500 mb-1">الهاتف</div>
+                                    <a href="tel:+201110160000" class="text-sm text-zinc-300 hover:text-orange-400 transition-colors block mb-1" dir="ltr">+20 11 101 60000</a>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-lg bg-zinc-800 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <span class="iconify text-zinc-400" data-icon="lucide:mail"></span>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-zinc-500 mb-1">البريد</div>
+                                    <div class="text-sm text-zinc-300" dir="ltr">info@law-firm.com</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass rounded-2xl p-8">
+                        <h3 class="font-semibold text-lg mb-6 flex items-center gap-2">
+                            <span class="iconify text-orange-400" data-icon="lucide:clock"></span>
+                            ساعات العمل
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                <span class="text-sm text-zinc-400">الأحد - الخميس</span>
+                                <span class="text-sm text-emerald-400 font-medium">08:00 ص - 09:00 م</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-white/5">
+                                <span class="text-sm text-zinc-400">الجمعة</span>
+                                <span class="text-sm text-red-400 font-medium">مغلق</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2">
+                                <span class="text-sm text-zinc-400">السبت</span>
+                                <span class="text-sm text-emerald-400 font-medium">10:00 ص - 04:00 م</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass rounded-2xl overflow-hidden h-48 relative">
+                        <img src="https://picsum.photos/seed/law-map-riyadh/500/250.jpg" alt="موقع المكتب" class="w-full h-full object-cover opacity-40">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <a href="https://maps.google.com" target="_blank" class="glass rounded-full px-5 py-2.5 text-sm font-medium text-zinc-300 hover:text-white hover:border-orange-500/30 transition-all inline-flex items-center gap-2">
+                                <span class="iconify" data-icon="lucide:external-link"></span>
+                                فتح على الخريطة
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 relative">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-6">
+                    <span class="iconify text-orange-400 text-sm" data-icon="lucide:help-circle"></span>
+                    <span class="text-xs font-medium text-orange-400 uppercase tracking-wider">أسئلة شائعة</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">أسئلة <span class="text-orange-400">متكررة</span></h2>
+            </div>
+            <div class="space-y-3 fade-in" id="faqContainer">
+                <div class="faq-item glass rounded-2xl overflow-hidden">
+                    <button class="faq-toggle w-full flex items-center justify-between p-6 text-right" onclick="toggleFaq(this)">
+                        <span class="text-sm font-semibold">هل الاستشارة الأولى فعلاً مجانية؟</span>
+                        <span class="iconify text-zinc-500 text-lg transition-transform duration-300 faq-icon" data-icon="lucide:plus"></span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-sm text-zinc-400 leading-relaxed">نعم، الاستشارة الأولى بالكامل مجانية وليس عليها أي رسوم. الهدف منها فهم طبيعة قضيتك وتقديم توجيه قانوني مبدئي، ولاتعتبر تعهداً بالتوكيل أو التوكل.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass rounded-2xl overflow-hidden">
+                    <button class="faq-toggle w-full flex items-center justify-between p-6 text-right" onclick="toggleFaq(this)">
+                        <span class="text-sm font-semibold">كم تستغرق القضية عادةً؟</span>
+                        <span class="iconify text-zinc-500 text-lg transition-transform duration-300 faq-icon" data-icon="lucide:plus"></span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-sm text-zinc-400 leading-relaxed">تختلف المدة حسب نوع القضية وتعقيدها. القضايا الودية قد تُحل خلال أسابيع، بينما القضايا المحكمة قد تستغرق عدة أشهر. نقدم جدولاً زمنياً تقريبياً خلال الاستشارة الأولى.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass rounded-2xl overflow-hidden">
+                    <button class="faq-toggle w-full flex items-center justify-between p-6 text-right" onclick="toggleFaq(this)">
+                        <span class="text-sm font-semibold">هل يمكنني التواصل مع المحامي مباشرة؟</span>
+                        <span class="iconify text-zinc-500 text-lg transition-transform duration-300 faq-icon" data-icon="lucide:plus"></span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-sm text-zinc-400 leading-relaxed">بالتأكيد، بعد التوكل يتم تعيين محامي مسؤول عن قضيتك يمكنك التواصل معه مباشرة عبر الهاتف أو الواتساب أو زيارة المكتب في أوقات العمل.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass rounded-2xl overflow-hidden">
+                    <button class="faq-toggle w-full flex items-center justify-between p-6 text-right" onclick="toggleFaq(this)">
+                        <span class="text-sm font-semibold">ما هي طرق الدفع المتاحة؟</span>
+                        <span class="iconify text-zinc-500 text-lg transition-transform duration-300 faq-icon" data-icon="lucide:plus"></span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-sm text-zinc-400 leading-relaxed">نقبل التحويل البنكي والدفع النقدي ومدى وفوري. كما نوفر خطط دفع مرنة للقضايا الكبيرة يمكن تقسيمها على عدة دفعات حسب الاتفاق.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass rounded-2xl overflow-hidden">
+                    <button class="faq-toggle w-full flex items-center justify-between p-6 text-right" onclick="toggleFaq(this)">
+                        <span class="text-sm font-semibold">هل تتعاملون مع قضايا في جميع مناطق </span>
+                        <span class="iconify text-zinc-500 text-lg transition-transform duration-300 faq-icon" data-icon="lucide:plus"></span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-sm text-zinc-400 leading-relaxed">نعم، نمثل عملاءنا في جميع محاكم بمختلف مناطقها. لدينا فروع في ...... و ....... و ...... كما نتعاون مع مكاتب محاماة موثوقة في المناطق الأخرى.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 relative">
+        <div class="max-w-4xl mx-auto px-6 fade-in">
+            <div class="relative rounded-3xl overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-orange-500/20 via-orange-600/10 to-purple-500/20"></div>
+                <div class="absolute inset-0 border border-orange-500/20 rounded-3xl"></div>
+                <div class="relative z-10 text-center py-20 px-8">
+                    <div class="w-16 h-16 rounded-2xl bg-orange-500/20 flex items-center justify-center mx-auto mb-8">
+                        <span class="iconify text-orange-400 text-3xl" data-icon="lucide:scale"></span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-4">لا تنتظر حتى تتفاقم المشكلة</h2>
+                    <p class="text-zinc-400 text-sm leading-relaxed max-w-lg mx-auto mb-10">كل تأخير في طلب المشورة القانونية قد يُضر بحقوقك. تواصل معنا الآن واحصل على استشارة مجانية</p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <a href="#consultation" class="btn-primary text-sm font-semibold text-white px-8 py-4 rounded-full inline-flex items-center gap-2">
+                            <span class="iconify text-lg" data-icon="logos:whatsapp-icon"></span>
+                            احجز عبر واتساب
+                        </a>
+                        <a href="tel:+201110160000" class="btn-outline text-sm font-semibold text-orange-400 px-8 py-4 rounded-full inline-flex items-center gap-2">
+                            <span class="iconify text-lg" data-icon="lucide:phone"></span>
+                            اتصل مباشرة
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div class="space-y-5">
+                    <a href="#hero" class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center">
+                            <span class="iconify text-white text-lg" data-icon="lucide:scale"></span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-sm font-semibold tracking-tight leading-tight">مكتب المحامى  .......</span>
+                            <span class="text-[9px] text-zinc-500 leading-tight">للمحاماة والاستشارات القانونية</span>
+                        </div>
+                    </a>
+                    <p class="text-xs text-zinc-500 leading-relaxed">مكتب محاماة رائد يقدم خدمات قانونية متكاملة بأعلى معايير الجودة والنزاهة منذ عام 2009.</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-9 h-9 rounded-lg glass flex items-center justify-center hover:border-orange-500/30 transition-colors">
+                            <span class="iconify text-zinc-400 hover:text-white" data-icon="lucide:twitter"></span>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-lg glass flex items-center justify-center hover:border-orange-500/30 transition-colors">
+                            <span class="iconify text-zinc-400 hover:text-white" data-icon="lucide:linkedin"></span>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-lg glass flex items-center justify-center hover:border-orange-500/30 transition-colors">
+                            <span class="iconify text-zinc-400 hover:text-white" data-icon="lucide:instagram"></span>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-lg glass flex items-center justify-center hover:border-orange-500/30 transition-colors">
+                            <span class="iconify text-zinc-400 hover:text-white" data-icon="lucide:youtube"></span>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold mb-5">روابط سريعة</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#services" class="text-xs text-zinc-500 hover:text-orange-400 transition-colors">خدماتنا</a></li>
+                        <li><a href="#about" class="text-xs text-zinc-500 hover:text-orange-400 transition-colors">عن المكتب</a></li>
+                        <li><a href="#testimonials" class="text-xs text-zinc-500 hover:text-orange-400 transition-colors">آراء العملاء</a></li>
+                        <li><a href="#consultation" class="text-xs text-zinc-500 hover:text-orange-400 transition-colors">استشارة مجانية</a></li>
+                        <li><a href="#faq" class="text-xs text-zinc-500 hover:text-orange-400 transition-colors">أسئلة شائعة</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold mb-5">التخصصات</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#services" class="text-xs text-zinc-500 hover:text-orange-400 transition-colors">قضايا جنائية</a></li>
+                        <li><a href="#services" class="text-xs text-zinc-500 hover:text-orange-400 transition-colors">قضايا تجارية</a></li>
+                        <li><a href="#services" class="text-xs text-zinc-500 hover:text-orange-400 transition-colors">قضايا أسرية</a></li>
+                        <li><a href="#services" class="text-xs text-zinc-500 hover:text-orange-400 transition-colors">نزاعات عقارية</a></li>
+                        <li><a href="#services" class="text-xs text-zinc-500 hover:text-orange-400 transition-colors">ديوان المظالم</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold mb-5">تواصل معنا</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-2 text-xs text-zinc-500">
+                            <span class="iconify text-sm" data-icon="lucide:map-pin"></span>
+                            العنوان .........
+                        </li>
+                        <li class="flex items-center gap-2 text-xs text-zinc-500" dir="ltr">
+                            <span class="iconify text-sm" data-icon="lucide:phone"></span>
+                            +20 11 101 60000
+                        </li>
+                        <li class="flex items-center gap-2 text-xs text-zinc-500" dir="ltr">
+                            <span class="iconify text-sm" data-icon="lucide:mail"></span>
+                            info@law-firm.com
+                        </li>
+                        <li class="flex items-center gap-2 text-xs text-zinc-500">
+                            <span class="iconify text-sm" data-icon="lucide:clock"></span>
+                            الأحد - الخميس
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/201000000000" target="_blank" class="mt-5 inline-flex items-center gap-2 bg-emerald-600/20 border border-emerald-500/30 text-emerald-400 text-xs font-medium px-4 py-2.5 rounded-full hover:bg-emerald-600/30 transition-colors">
+                        <span class="iconify" data-icon="lucide:message-circle"></span>
+                        واتساب
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-white/5 pt-8">
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <p class="text-[11px] text-zinc-600">© 2025 مكتب المحامي ...... . جميع الحقوق محفوظة.</p>
+                    <div class="flex gap-6">
+                        <a href="#" class="text-[11px] text-zinc-600 hover:text-zinc-400 transition-colors">سياسة الخصوصية</a>
+                        <a href="#" class="text-[11px] text-zinc-600 hover:text-zinc-400 transition-colors">الشروط والأحكام</a>
+                        <a href="#" class="text-[11px] text-zinc-600 hover:text-zinc-400 transition-colors">إخلاء مسؤولية</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp (Main Contact) -->
+    <a href="https://wa.me/201000000000" target="_blank" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-emerald-500 rounded-full flex items-center justify-center shadow-lg shadow-emerald-500/30 hover:scale-110 transition-transform duration-200">
+        <span class="iconify text-white text-2xl" data-icon="lucide:message-circle"></span>
+    </a>
+
+    <!-- Back to Top -->
+    <button id="backToTop" class="fixed bottom-6 left-6 z-50 w-11 h-11 glass rounded-full items-center justify-center hover:border-orange-500/30 transition-all duration-300 hidden" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <span class="iconify text-zinc-400 text-lg" data-icon="lucide:chevron-up"></span>
+    </button>
+
+    <script>
+        // رقم واتساب المستلم (استبدل هذا الرقم برقم المكتب الحقيقي)
+        // ملاحظة: الرقم يجب أن يكون بالصيغة الدولية بدون علامات +، مثال: 201xxxxxxxxx
+        const whatsappNumber = "201110160000"; 
+
+        // Navbar scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass');
+                navbar.style.borderBottom = '1px solid rgba(255,255,255,0.05)';
+            } else {
+                navbar.classList.remove('glass');
+                navbar.style.borderBottom = 'none';
+            }
+        });
+
+        // Mobile menu
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+        let menuOpen = false;
+        mobileToggle.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.setAttribute('data-icon', menuOpen ? 'lucide:x' : 'lucide:menu');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                menuOpen = false;
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('data-icon', 'lucide:menu');
+            });
+        });
+
+        // Time slots
+        let selectedTime = null;
+        document.querySelectorAll('.time-slot').forEach(slot => {
+            slot.addEventListener('click', () => {
+                document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('active'));
+                slot.classList.add('active');
+                selectedTime = slot.dataset.time;
+            });
+        });
+
+        // Toast
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-emerald-500/20 border-emerald-500/40' : 'bg-red-500/20 border-red-500/40';
+            const iconName = type === 'success' ? 'lucide:check-circle' : 'lucide:alert-circle';
+            const iconColor = type === 'success' ? 'text-emerald-400' : 'text-red-400';
+            toast.className = `toast glass ${bgColor} border rounded-xl px-5 py-3 flex items-center gap-3 min-w-[300px]`;
+            toast.innerHTML = `<span class="iconify ${iconColor} text-xl" data-icon="${iconName}"></span><span class="text-sm text-white">${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Form Submission to WhatsApp
+        document.getElementById('consultForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('clientName').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+            const email = document.getElementById('clientEmail').value.trim();
+            const caseType = document.getElementById('caseType').value;
+            const desc = document.getElementById('caseDesc').value.trim();
+
+            if (!name || !phone || !caseType || !desc) {
+                showToast('يرجى ملء جميع الحقول المطلوبة', 'error');
+                return;
+            }
+
+            // تجهيز رسالة الواتساب
+            const message = `*طلب استشارة قانونية جديدة*%0a%0a` +
+                            `👤 *الاسم:* ${name}%0a` +
+                            `📱 *رقم الجوال:* ${phone}%0a` +
+                            `📧 *البريد:* ${email || 'لم يذكر'}%0a` +
+                            `⚖️ *نوع القضية:* ${caseType}%0a` +
+                            `⏰ *الموعد المفضل:* ${selectedTime || 'غير محدد'}%0a` +
+                            `📝 *الوصف:* ${desc}`;
+
+            // توجيه المستخدم إلى واتساب
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+            
+            showToast('جاري تحويلك إلى واتساب...', 'success');
+            this.reset();
+            document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('active'));
+            selectedTime = null;
+        });
+
+        // FAQ
+        function toggleFaq(btn) {
+            const item = btn.closest('.faq-item');
+            const content = item.querySelector('.faq-content');
+            const icon = item.querySelector('.faq-icon');
+            const isOpen = !content.classList.contains('hidden');
+            document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.faq-icon').forEach(i => {
+                i.setAttribute('data-icon', 'lucide:plus');
+                i.style.transform = 'rotate(0deg)';
+            });
+            if (!isOpen) {
+                content.classList.remove('hidden');
+                icon.setAttribute('data-icon', 'lucide:minus');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Back to top
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            backToTop.style.display = window.scrollY > 500 ? 'flex' : 'none';
+        });
+
+        // Active nav
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                if (scrollY >= section.offsetTop - 100) current = section.getAttribute('id');
+            });
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-white');
+                link.classList.add('text-zinc-400');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.remove('text-zinc-400');
+                    link.classList.add('text-white');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
